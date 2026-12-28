@@ -1,0 +1,74 @@
+[
+  {
+    "source_id": "cisa-kev",
+    "source_name": "CISA Known Exploited Vulnerabilities Catalog",
+    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "format": "json",
+    "license": "Public Domain (U.S. Government / CISA)",
+    "version": "2026.12.23",
+    "sha256": "a3f9e35384b410faf0a31248ec922163be10495022af76ba2086c2890a20ca4b",
+    "byte_length": 2012516,
+    "retrieved_at": "2026-12-27T02:04:23.710Z",
+    "status": "ok"
+  },
+  {
+    "source_id": "mitre-capec-stix",
+    "source_name": "MITRE CAPEC STIX 2.1",
+    "url": "https://raw.githubusercontent.com/mitre/cti/master/capec/2.1/stix-capec.json",
+    "format": "stix-2.1-json",
+    "license": "MITRE CAPEC Terms of Use (mitre/cti)",
+    "version": "2.1",
+    "sha256": "ee6244f48259c1963d0507535e1843d67ba08fe58b4dfe351c1b74f9e376fa69",
+    "byte_length": 4480297,
+    "retrieved_at": "2026-12-27T02:04:23.710Z",
+    "status": "ok"
+  },
+  {
+    "source_id": "ctid-attack-to-cve",
+    "source_name": "MITRE CTID attack_to_cve Mappings",
+    "url": "https://raw.githubusercontent.com/center-for-threat-informed-defense/attack_to_cve/master/Att%26ckToCveMappings.csv",
+    "format": "csv",
+    "license": "Apache-2.0 (center-for-threat-informed-defense/attack_to_cve)",
+    "version": "master",
+    "sha256": "f4c4cc0f26fd42ec630d98c573e13e0c8d6bcbf52d6ea20ae27cef319c403d7b",
+    "byte_length": 33964,
+    "retrieved_at": "2026-12-27T02:04:23.710Z",
+    "status": "ok"
+  },
+  {
+    "source_id": "first-epss",
+    "source_name": "FIRST EPSS API v1",
+    "url": "https://api.first.org/data/v1/epss",
+    "format": "json-api",
+    "license": "Open Public API (FIRST.org)",
+    "version": "2026-12-26",
+    "sha256": "d4b8dc1f319604820aee979ba646c4b126bb27f938bdc3d94f01e543fb3f05dc",
+    "byte_length": 175136,
+    "retrieved_at": "2026-12-27T02:04:23.710Z",
+    "status": "ok"
+  },
+  {
+    "source_id": "mitre-cwe-api",
+    "source_name": "MITRE CWE REST API v1",
+    "url": "https://cwe-api.mitre.org/api/v1/cwe/weakness",
+    "format": "json-api",
+    "license": "MITRE CWE Terms of Use",
+    "version": "v1",
+    "sha256": "700c65732817410c818f11dfd8411373458e299132f75e966b1574c0bfd4f859",
+    "byte_length": 3661303,
+    "retrieved_at": "2026-12-27T02:04:23.710Z",
+    "status": "ok"
+  },
+  {
+    "source_id": "mitre-cve-list-v5",
+    "source_name": "MITRE CVE List (cveawg API v5.1)",
+    "url": "https://cveawg.mitre.org/api/cve",
+    "format": "cve-record-5.1-json",
+    "license": "MITRE CVE Terms of Use",
+    "version": "5.1",
+    "sha256": "0f647756e1df56446520cead94d0adf262e1921755cfa4b34842180fdb8b86bc",
+    "byte_length": 24,
+    "retrieved_at": "2026-12-27T02:04:23.710Z",
+    "status": "ok"
+  }
+]

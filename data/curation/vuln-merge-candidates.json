@@ -1,0 +1,11 @@
+[
+  {
+    "id": "mc:136b0c93d905cd6d",
+    "entity_a_id": "ent:cisa-kev-vendor:qnap",
+    "entity_b_id": "ent:cisa-kev-vendor:qnap-systems",
+    "reason": "Possible vendor match after corporate suffix normalization (\"QNAP\" vs \"QNAP Systems\")",
+    "similarity_score": 0.9,
+    "status": "pending",
+    "created_at": "2026-12-27T02:04:23.710Z"
+  }
+]

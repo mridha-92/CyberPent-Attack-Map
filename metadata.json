@@ -1,0 +1,6 @@
+{
+  "name": "ATT&CK Graph",
+  "description": "Interactive vulnerability-to-MITRE ATT&CK network graph explorer integrating Enterprise, Mobile, and ICS ATT&CK, CWE, CAPEC, D3FEND, CISA KEV, and NVD CVEs with a GitHub Actions flat JSON pipeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

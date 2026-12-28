@@ -1,0 +1,40 @@
+name: Validate CyberPent Knowledge Graph (Stage 1)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/types/knowledgeGraph.ts'
+      - 'src/lib/knowledgeGraphSchema.ts'
+      - 'src/data/stage1SampleGraph.ts'
+      - 'data/schema/**'
+      - 'tests/stage1-schema.test.ts'
+
+# Stage 1 runs read-only validation only. Scheduled ingestion & snapshot commits
+# will be enabled in Stages 2–3 once full ATT&CK and vulnerability builders land.
+permissions:
+  contents: read
+
+jobs:
+  validate-stage1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Stage 1 schema validator
+        run: npx tsx scripts/validate-knowledge-graph.ts
+
+      - name: Run Stage 1 unit tests
+        run: npx tsx --test tests/stage1-schema.test.ts

@@ -1,0 +1,38 @@
+[
+  {
+    "source_id": "mitre-attack-enterprise",
+    "source_name": "MITRE ATT&CK ENTERPRISE STIX 2.1",
+    "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.2.json",
+    "format": "stix-2.1-json",
+    "license": "Apache-2.0 (mitre-attack/attack-stix-data)",
+    "version": "v20.2",
+    "sha256": "3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577",
+    "byte_length": 55674127,
+    "retrieved_at": "2026-12-27T01:54:14.203Z",
+    "status": "ok"
+  },
+  {
+    "source_id": "mitre-attack-mobile",
+    "source_name": "MITRE ATT&CK MOBILE STIX 2.1",
+    "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/mobile-attack/mobile-attack-20.2.json",
+    "format": "stix-2.1-json",
+    "license": "Apache-2.0 (mitre-attack/attack-stix-data)",
+    "version": "v20.2",
+    "sha256": "1b080278cec6e4bbff99dd033df55aac3103bbcda1cb3ffe34277178c9c73288",
+    "byte_length": 6144331,
+    "retrieved_at": "2026-12-27T01:54:14.203Z",
+    "status": "ok"
+  },
+  {
+    "source_id": "mitre-attack-ics",
+    "source_name": "MITRE ATT&CK ICS STIX 2.1",
+    "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/ics-attack/ics-attack-20.2.json",
+    "format": "stix-2.1-json",
+    "license": "Apache-2.0 (mitre-attack/attack-stix-data)",
+    "version": "v20.2",
+    "sha256": "df02e5c9dc2f0396e99d0db2328154f35e63ebb61f4b95d5accd34a51196c6ef",
+    "byte_length": 5293527,
+    "retrieved_at": "2026-12-27T01:54:14.203Z",
+    "status": "ok"
+  }
+]

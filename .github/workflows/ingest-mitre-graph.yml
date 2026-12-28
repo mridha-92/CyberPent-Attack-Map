@@ -1,0 +1,86 @@
+name: Build MITRE ATT&CK Vulnerability Graph
+
+on:
+  schedule:
+    # Runs daily at 04:00 UTC to refresh vulnerability-to-ATT&CK mappings
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      domains:
+        description: 'Comma-separated MITRE domains (enterprise,mobile,ics)'
+        required: false
+        default: 'enterprise,mobile,ics'
+      max_cves:
+        description: 'Maximum vulnerabilities to include from KEV/NVD feeds'
+        required: false
+        default: '60'
+      include_d3fend:
+        description: 'Include MITRE D3FEND countermeasure mappings'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run MITRE & vulnerability ingestion pipeline
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          SYNC_DOMAINS: ${{ inputs.domains || 'enterprise,mobile,ics' }}
+          MAX_CVES: ${{ inputs.max_cves || '60' }}
+          INCLUDE_D3FEND: ${{ inputs.include_d3fend || 'true' }}
+          OUTPUT_PATH: 'public/data/attack-graph.json'
+        run: npx tsx scripts/build-graph.ts
+
+      - name: Validate flat JSON output schema
+        run: |
+          node -e "
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('public/data/attack-graph.json', 'utf8'));
+            if (!Array.isArray(data.nodes) || !Array.isArray(data.edges)) {
+              throw new Error('Invalid graph JSON: missing top-level nodes or edges array');
+            }
+            const ids = new Set(data.nodes.map(n => n.id));
+            const badEdges = data.edges.filter(e => !ids.has(e.source) || !ids.has(e.target));
+            if (badEdges.length > 0) {
+              throw new Error('Invalid graph JSON: ' + badEdges.length + ' edges reference missing nodes');
+            }
+            console.log('Validated', data.nodes.length, 'nodes and', data.edges.length, 'edges');
+          "
+
+      - name: Upload flat JSON artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: attack-graph-json
+          path: public/data/attack-graph.json
+          retention-days: 30
+
+      - name: Commit updated graph snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/attack-graph.json
+          if git diff --staged --quiet; then
+            echo "No changes to graph snapshot."
+          else
+            git commit -m "Update MITRE ATT&CK vulnerability graph snapshot"
+            git push
+          fi
